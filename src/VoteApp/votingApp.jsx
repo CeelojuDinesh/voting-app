@@ -7,11 +7,11 @@ import "./Styles.css";
 const initialCandidates = [
   { 
     id: 1, 
-    name: "Aswith", 
+    name: "Jonny", 
     department: "Computer Science", 
     position: "President", 
     votes: 0,
-    photo: "https://i.postimg.cc/85Q4K6Mh/1.jpg"
+    photo: "https://thumbs.dreamstime.com/b/business-man-office-mature-happy-smiling-60684464.jpg"
   },
   { 
     id: 2, 
