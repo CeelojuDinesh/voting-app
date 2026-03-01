@@ -253,6 +253,37 @@ function Dashboard({ user, onLogout, onNavigateToVoting, onNavigateToResults }) 
               >
                 👥 View All Students
               </button>
+              <button
+  className="btn-primary"
+  style={{ backgroundColor: "#ff9800" }}
+  onClick={() => {
+    if (!window.confirm("⚠️ Reset entire election? This will delete all students and votes.")) {
+      return;
+    }
+
+    // Keep admin only
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const adminOnly = users.filter(user => user.isAdmin);
+    localStorage.setItem("users", JSON.stringify(adminOnly));
+
+    // Reset candidate votes
+    const candidates = JSON.parse(localStorage.getItem("candidates")) || [];
+    const resetCandidates = candidates.map(candidate => ({
+      ...candidate,
+      votes: 0
+    }));
+    localStorage.setItem("candidates", JSON.stringify(resetCandidates));
+
+    // Restart voting timer (3 hours)
+    const newEndTime = new Date().getTime() + (3 * 60 * 60 * 1000);
+    localStorage.setItem("votingEndTime", newEndTime.toString());
+
+    alert("✅ Election successfully reset!");
+    window.location.reload();
+  }}
+>
+  🔄 Reset Election
+</button>
               <button 
                 className="btn-primary" 
                 style={{ backgroundColor: isExpired ? '#28a745' : '#dc3545' }}
